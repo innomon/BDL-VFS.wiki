@@ -1,0 +1,18 @@
+= Run BDL from Main class
+
+----
+public class Main {
+    public static void main(String[] args) throws IOException  {
+ // Run Inversion of Control script (Bean Deployment Language )
+        BDLParser cmds = new BDLParser();
+        InputStream bdl;
+        if(args.length == 0)
+            bdl = cmds.getClass().getClassLoader().getResourceAsStream("vfs.bdl"); //bdl file in resources
+        else
+            bdl = new FileInputStream(args[0]);
+        cmds.exec(bdl);
+        bdl.close();
+    }    
+}
+
+----
